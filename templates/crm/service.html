@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">Service operation</p><h1>Customer support and team workload</h1><p>SLA-aware cases, accountable ownership, and a shared delivery queue.</p></div>{% if can_create %}<div class="actions"><a class="button" href="{% url 'create_record' 'task' %}">New task</a><a class="button primary" href="{% url 'create_record' 'ticket' %}">Open ticket</a></div>{% endif %}</header>
+<section class="panel"><p class="eyebrow">Case queue</p><h2>Support tickets</h2><div class="table tickets">{% for ticket in tickets %}<div><b>{{ ticket.subject }}</b><span>{{ ticket.company }}</span><span class="pill">{{ ticket.get_status_display }}</span><span>{{ ticket.priority }} · {{ ticket.assignee.display_name }}</span>{% if can_resolve and ticket.status != 'resolved' %}<form method="post" action="{% url 'resolve_ticket' ticket.pk %}">{% csrf_token %}<button>Resolve</button></form>{% endif %}</div>{% endfor %}</div></section>
+<section class="panel"><p class="eyebrow">Execution</p><h2>Upcoming work</h2><div class="cards">{% for task in tasks %}<article><span>{{ task.priority }}</span><b>{{ task.title }}</b><small>{{ task.assignee.display_name }} · due {{ task.due_date }}</small></article>{% endfor %}</div></section>
+{% endblock %}

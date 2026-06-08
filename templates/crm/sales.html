@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">Sales operation</p><h1>Accounts, relationships, and pipeline</h1><p>A commercial workspace built around ownership, next actions, and forecast quality.</p></div>
+{% if can_create %}<div class="actions"><a class="button" href="{% url 'create_record' 'company' %}">New company</a><a class="button" href="{% url 'create_record' 'contact' %}">New contact</a><a class="button primary" href="{% url 'create_record' 'deal' %}">New deal</a></div>{% endif %}</header>
+<section class="pipeline">{% for label, deals, total in stages %}<article><div><span>{{ label }}</span><strong>${{ total|floatformat:0 }}</strong></div>{% for deal in deals %}<div class="deal"><b>{{ deal.title }}</b><small>{{ deal.company }} · {{ deal.probability }}%</small><span>${{ deal.value|floatformat:0 }}</span></div>{% empty %}<small>No opportunities</small>{% endfor %}</article>{% endfor %}</section>
+<section class="grid two"><article class="panel"><p class="eyebrow">Accounts</p><h2>Active companies</h2><div class="table">{% for company in companies %}<div><b>{{ company.name }}</b><span>{{ company.industry|default:"General" }}</span><span>{{ company.get_lifecycle_stage_display }}</span><span>{{ company.owner.display_name }}</span></div>{% endfor %}</div></article>
+<article class="panel"><p class="eyebrow">Relationships</p><h2>Key contacts</h2><div class="table">{% for contact in contacts %}<div><b>{{ contact.name }}</b><span>{{ contact.company }}</span><span>{{ contact.job_title }}</span><span>{{ contact.owner.display_name }}</span></div>{% endfor %}</div></article></section>
+{% endblock %}

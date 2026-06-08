@@ -1,0 +1,14 @@
+{
+  "name": "crm-studio-django",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "python manage.py runserver",
+    "check": "python manage.py check",
+    "test": "python manage.py test",
+    "seed": "python manage.py seed_demo",
+    "logistics:demo": "python3 scripts/sap_logistics_demo.py --json"
+  }
+}

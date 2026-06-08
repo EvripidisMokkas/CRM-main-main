@@ -1,0 +1,1 @@
+<div class="table audit">{% for event in events %}<div><b>{{ event.action }}</b><span>{{ event.area|title }}</span><span>{{ event.actor.display_name|default:"System" }}</span><span class="pill">{{ event.result }}</span><span>{{ event.created_at|date:"M j, H:i" }}</span></div>{% empty %}<p class="empty">No audit events yet.</p>{% endfor %}</div>

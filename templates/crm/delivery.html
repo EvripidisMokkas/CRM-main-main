@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">Delivery operation</p><h1>Projects and outbound logistics</h1><p>Connect customer commitments to implementation milestones and shipment execution.</p></div>{% if can_create %}<div class="actions"><a class="button" href="{% url 'create_record' 'project' %}">New project</a><a class="button primary" href="{% url 'create_record' 'delivery' %}">New delivery</a></div>{% endif %}</header>
+<section class="grid two"><article class="panel"><p class="eyebrow">Implementation</p><h2>Project portfolio</h2><div class="stack">{% for project in projects %}<div class="item"><strong>{{ project.name }}</strong><span>{{ project.company }} · {{ project.status }} · {{ project.progress }}%</span><div class="progress"><i style="width:{{ project.progress }}%"></i></div></div>{% endfor %}</div></article>
+<article class="panel"><p class="eyebrow">Logistics</p><h2>Outbound deliveries</h2><div class="stack">{% for delivery in deliveries %}<div class="item"><strong>{{ delivery.sales_order }}</strong><span>{{ delivery.company }} · {{ delivery.carrier }}</span><span class="pill">{{ delivery.status }} · {{ delivery.planned_ship_date }}</span></div>{% endfor %}</div></article></section>
+{% endblock %}

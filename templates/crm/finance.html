@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">Finance operation</p><h1>Revenue control and approvals</h1><p>Keep forecast, approval, and invoice readiness visible before commitments become risk.</p></div>{% if can_create %}<a class="button primary" href="{% url 'create_record' 'invoice' %}">New invoice</a>{% endif %}</header>
+<section class="metrics"><article><span>Qualified pipeline</span><strong>${{ pipeline_value|floatformat:0 }}</strong></article><article><span>Pending approvals</span><strong>{{ pending_deals|length }}</strong></article><article><span>Invoices</span><strong>{{ invoices|length }}</strong></article></section>
+<section class="grid two"><article class="panel"><p class="eyebrow">Approval queue</p><h2>Commercial approvals</h2><div class="stack">{% for deal in pending_deals %}<div class="item row"><span><strong>{{ deal.title }}</strong><small>{{ deal.company }} · ${{ deal.value|floatformat:0 }}</small></span>{% if can_approve %}<form method="post" action="{% url 'approve_deal' deal.pk %}">{% csrf_token %}<button>Approve</button></form>{% endif %}</div>{% endfor %}</div></article>
+<article class="panel"><p class="eyebrow">Billing</p><h2>Invoice schedule</h2><div class="stack">{% for invoice in invoices %}<div class="item"><strong>{{ invoice.company }} · ${{ invoice.amount|floatformat:0 }}</strong><span>{{ invoice.status }} · due {{ invoice.due_date }}</span></div>{% endfor %}</div></article></section>
+{% endblock %}

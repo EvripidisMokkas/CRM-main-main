@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CRM Studio{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'crm/app.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="workspace">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><b>C</b><span>CRM Studio<small>Operations platform</small></span></a>
+    <nav>
+      <a href="{% url 'dashboard' %}">Overview</a>
+      {% if 'sales' in available_operations %}<a href="{% url 'sales_dashboard' %}">Sales CRM</a>{% endif %}
+      {% if 'service' in available_operations %}<a href="{% url 'service_dashboard' %}">Service desk</a>{% endif %}
+      {% if 'delivery' in available_operations %}<a href="{% url 'delivery_dashboard' %}">Delivery & logistics</a>{% endif %}
+      {% if 'finance' in available_operations %}<a href="{% url 'finance_dashboard' %}">Finance</a>{% endif %}
+      {% if 'governance' in available_operations %}<a href="{% url 'governance_dashboard' %}">Governance & audit</a>{% endif %}
+      {% if user.role == 'admin' %}<a href="/admin/">User administration</a>{% endif %}
+    </nav>
+    <div class="identity">
+      <strong>{{ user.display_name }}</strong>
+      <span>{{ user.get_role_display }} · {{ user.department|default:"General" }}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Secure workspace</span><strong>{{ user.get_role_display }} view</strong></header>
+    <div class="content">
+      {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% else %}
+{% block auth %}{% endblock %}
+{% endif %}
+</body>
+</html>

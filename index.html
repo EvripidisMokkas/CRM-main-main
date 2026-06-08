@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Professional CRM dashboard with login, registration, and dedicated pages for CRM functions" />
+    <title>CRM Studio</title>
+    <link rel="stylesheet" href="src/styles.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app" data-route-shell>
+      <section class="auth-screen" data-auth-screen>
+        <div class="auth-visual" aria-hidden="true">
+          <div class="auth-visual__panel">
+            <span>CRM Studio</span>
+            <strong>Pipeline, service, logistics, and reporting in one professional workspace.</strong>
+          </div>
+        </div>
+
+        <main class="auth-panel" aria-live="polite">
+          <form class="auth-card" data-login-view>
+            <div class="auth-card__header">
+              <div class="brand-mark">C</div>
+              <div>
+                <p class="section-kicker">Secure workspace</p>
+                <h1>Sign in to CRM Studio</h1>
+              </div>
+            </div>
+            <label>
+              <span>Email address</span>
+              <input type="email" value="avery.kim@example.com" autocomplete="email" />
+            </label>
+            <label>
+              <span>Password</span>
+              <input type="password" value="crmstudio" autocomplete="current-password" />
+            </label>
+            <div class="auth-card__row">
+              <label class="check-row"><input type="checkbox" checked /> Remember me</label>
+              <a href="#login">Forgot password?</a>
+            </div>
+            <button class="primary-action" type="submit" data-auth-submit>Sign in</button>
+            <p>New to the workspace? <button type="button" class="text-button" data-show-register>Create account</button></p>
+          </form>
+
+          <form class="auth-card auth-card--hidden" data-register-view>
+            <div class="auth-card__header">
+              <div class="brand-mark">C</div>
+              <div>
+                <p class="section-kicker">Registration</p>
+                <h1>Create your account</h1>
+              </div>
+            </div>
+            <label>
+              <span>Full name</span>
+              <input type="text" value="Avery Kim" autocomplete="name" />
+            </label>
+            <label>
+              <span>Work email</span>
+              <input type="email" value="avery.kim@example.com" autocomplete="email" />
+            </label>
+            <label>
+              <span>Company name</span>
+              <input type="text" value="Blue Ridge Health Partners" autocomplete="organization" />
+            </label>
+            <label>
+              <span>Password</span>
+              <input type="password" value="crmstudio" autocomplete="new-password" />
+            </label>
+            <button class="primary-action" type="submit" data-auth-submit>Create account</button>
+            <p>Already have an account? <button type="button" class="text-button" data-show-login>Sign in</button></p>
+          </form>
+        </main>
+      </section>
+
+      <section class="workspace workspace--hidden" data-workspace>
+        <aside class="sidebar" aria-label="Primary navigation">
+          <a class="brand" href="#dashboard">
+            <span class="brand-mark">C</span>
+            <span>
+              <small>Workspace</small>
+              <strong>CRM Studio</strong>
+            </span>
+          </a>
+          <nav class="nav-list">
+            <a href="#dashboard" class="nav-link" data-nav-link="dashboard"><span>D</span>Dashboard</a>
+            <a href="#contacts" class="nav-link" data-nav-link="contacts"><span>C</span>Contacts</a>
+            <a href="#companies" class="nav-link" data-nav-link="companies"><span>A</span>Companies</a>
+            <a href="#deals" class="nav-link" data-nav-link="deals"><span>P</span>Deals</a>
+            <a href="#services" class="nav-link" data-nav-link="services"><span>V</span>Services</a>
+            <a href="#automation" class="nav-link" data-nav-link="automation"><span>F</span>Automation</a>
+            <a href="#marketing" class="nav-link" data-nav-link="marketing"><span>K</span>Marketing</a>
+            <a href="#billing" class="nav-link" data-nav-link="billing"><span>B</span>Billing</a>
+            <a href="#finance" class="nav-link" data-nav-link="finance"><span>$</span>Finance</a>
+            <a href="#documents" class="nav-link" data-nav-link="documents"><span>O</span>Documents</a>
+            <a href="#projects" class="nav-link" data-nav-link="projects"><span>J</span>Projects</a>
+            <a href="#logistics" class="nav-link" data-nav-link="logistics"><span>L</span>Logistics</a>
+            <a href="#hrms" class="nav-link" data-nav-link="hrms"><span>H</span>HRMS</a>
+            <a href="#governance" class="nav-link" data-nav-link="governance"><span>Q</span>Governance</a>
+            <a href="#monitoring" class="nav-link" data-nav-link="monitoring"><span>Y</span>Monitoring</a>
+            <a href="#audit" class="nav-link" data-nav-link="audit"><span>U</span>Audit</a>
+            <a href="#knowledge" class="nav-link" data-nav-link="knowledge"><span>N</span>Knowledge</a>
+            <a href="#integrations" class="nav-link" data-nav-link="integrations"><span>I</span>Integrations</a>
+            <a href="#activities" class="nav-link" data-nav-link="activities"><span>M</span>Activities</a>
+            <a href="#tasks" class="nav-link" data-nav-link="tasks"><span>T</span>Tasks</a>
+            <a href="#tickets" class="nav-link" data-nav-link="tickets"><span>S</span>Tickets</a>
+            <a href="#reports" class="nav-link" data-nav-link="reports"><span>R</span>Reports</a>
+            <a href="#settings" class="nav-link" data-nav-link="settings"><span>G</span>Settings</a>
+          </nav>
+          <div class="sidebar-card">
+            <strong>Universal CRM</strong>
+            <span>Adapt records, teams, workflows, and dashboards for any company type.</span>
+          </div>
+        </aside>
+
+        <div class="main-shell">
+          <header class="topbar">
+            <button class="icon-button" type="button" aria-label="Open navigation" data-mobile-menu>Menu</button>
+            <label class="search" for="global-search">
+              <span>Search</span>
+              <input id="global-search" type="search" placeholder="Search contacts, companies, deals, services, projects, invoices, and tickets" />
+            </label>
+            <button class="secondary-action" type="button" data-action="create-contact">Create record</button>
+            <button class="profile-menu" type="button" data-logout>
+              <span class="avatar">AK</span>
+              <span>Avery Kim</span>
+            </button>
+          </header>
+
+          <main class="content" id="page-content" data-page-content tabindex="-1">
+            <section class="panel">
+              <h2>Dashboard</h2>
+              <p>Total contacts, Active companies/accounts, Open deals/opportunities, Pending tasks, Upcoming activities, Open support/service tickets, Pipeline value by stage, New leads over time, Task completion rate, Activity timeline, Services, Automation, Marketing, Billing, Documents, Projects, Knowledge, Integrations, SAP-style operations, Logistics handling and ERP functions, Material availability and replenishment, Acme Corp, Northstar Ltd, Global Services.</p>
+            </section>
+          </main>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

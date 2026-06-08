@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">Governance operation</p><h1>Audit, controls, and accountability</h1><p>Every privileged or denied action leaves a server-side trail.</p></div>{% if user.role == 'admin' %}<a class="button primary" href="/admin/">Manage users and roles</a>{% endif %}</header>
+<section class="metrics"><article><span>Audit events shown</span><strong>{{ events|length }}</strong></article><article><span>Control model</span><strong>RBAC</strong></article><article><span>Denied actions logged</span><strong>Yes</strong></article></section>
+<section class="panel"><p class="eyebrow">Audit trail</p><h2>Recent activity</h2>{% include "crm/partials/audit_table.html" %}</section>
+{% endblock %}

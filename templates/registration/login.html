@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign in · CRM Studio{% endblock %}
+{% block auth %}
+<main class="login-shell">
+  <section class="login-visual">
+    <span>CRM Studio</span>
+    <h1>Customer operations with real accountability.</h1>
+    <p>Sales, service, delivery, finance, and governance in one role-aware workspace.</p>
+  </section>
+  <section class="login-panel">
+    <form method="post" class="login-card">
+      {% csrf_token %}
+      <p class="eyebrow">Secure workspace</p>
+      <h2>Sign in</h2>
+      {% if form.errors %}<div class="error">Invalid username or password.</div>{% endif %}
+      <label>Username {{ form.username }}</label>
+      <label>Password {{ form.password }}</label>
+      <button class="primary">Sign in</button>
+      <small>Demo users: admin, supervisor, employee, intern. Password: <b>crmstudio</b></small>
+    </form>
+  </section>
+</main>
+{% endblock %}

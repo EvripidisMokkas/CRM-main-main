@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">{{ user.get_role_display }} dashboard</p><h1>Good work starts with a clear queue.</h1><p>{{ role_focus }}</p></div></header>
+<section class="metrics">{% for label, value in metrics %}<article><span>{{ label }}</span><strong>{{ value }}</strong></article>{% endfor %}</section>
+<section class="grid two">
+  <article class="panel"><div class="panel-head"><div><p class="eyebrow">Personal queue</p><h2>My open tasks</h2></div>{% if can_create %}<a class="button" href="{% url 'create_record' 'task' %}">New task</a>{% endif %}</div>
+    <div class="stack">{% for task in tasks %}<div class="item"><strong>{{ task.title }}</strong><span>{{ task.get_status_display }} · due {{ task.due_date }}</span></div>{% empty %}<p class="empty">No open assignments.</p>{% endfor %}</div>
+  </article>
+  <article class="panel"><p class="eyebrow">Access profile</p><h2>What this role can do</h2>
+    <div class="access-grid"><span>Create records <b>{{ can_create|yesno:"Allowed,Restricted" }}</b></span><span>Approve financial work <b>{{ can_approve|yesno:"Allowed,Restricted" }}</b></span><span>Resolve service cases <b>{{ can_resolve|yesno:"Allowed,Restricted" }}</b></span><span>Visible operations <b>{{ available_operations|length }}</b></span></div>
+  </article>
+</section>
+<section class="panel"><p class="eyebrow">Operating model</p><h2>How the original CRM scope is organized</h2>
+  <div class="access-grid">
+    <span><b>Sales CRM</b> Contacts, companies, deals, marketing context, activities, and forecasts</span>
+    <span><b>Service desk</b> Tickets, tasks, SLA monitoring, knowledge work, and customer follow-up</span>
+    <span><b>Delivery & logistics</b> Projects, documents, logistics execution, workforce capacity, and shipments</span>
+    <span><b>Finance</b> Billing, commercial approvals, invoice readiness, and revenue controls</span>
+    <span><b>Governance</b> Automation oversight, integrations, monitoring, audit, reporting, and settings</span>
+    <span><b>Administration</b> Users, roles, departments, authentication, and account privileges</span>
+  </div>
+</section>
+{% if audit_events %}<section class="panel"><div class="panel-head"><div><p class="eyebrow">Control room</p><h2>Recent audit events</h2></div><a href="{% url 'governance_dashboard' %}">View audit</a></div>{% include "crm/partials/audit_table.html" with events=audit_events %}</section>{% endif %}
+{% endblock %}
